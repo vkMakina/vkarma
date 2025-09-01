@@ -1,0 +1,212 @@
+{
+  "brand_kits": [
+    {
+      "name": "Corporate Professional",
+      "description": "Clean, professional brand kit for corporate presentations",
+      "colors": {
+        "primary": "#1f2937",
+        "secondary": "#3b82f6",
+        "accent": "#10b981",
+        "neutral": "#6b7280",
+        "background": "#f9fafb",
+        "surface": "#ffffff",
+        "error": "#ef4444",
+        "warning": "#f59e0b",
+        "success": "#10b981"
+      },
+      "fonts": {
+        "heading": {
+          "family": "Inter",
+          "weights": ["400", "500", "600", "700"],
+          "fallback": "system-ui, sans-serif"
+        },
+        "body": {
+          "family": "Inter",
+          "weights": ["400", "500"],
+          "fallback": "system-ui, sans-serif"
+        },
+        "mono": {
+          "family": "JetBrains Mono",
+          "weights": ["400", "500"],
+          "fallback": "Consolas, monospace"
+        }
+      },
+      "spacing": {
+        "xs": "4px",
+        "sm": "8px",
+        "md": "16px",
+        "lg": "24px",
+        "xl": "32px",
+        "2xl": "48px"
+      },
+      "shadows": {
+        "sm": "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+        "md": "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+        "lg": "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
+        "xl": "0 20px 25px -5px rgba(0, 0, 0, 0.1)"
+      },
+      "borders": {
+        "radius": {
+          "sm": "4px",
+          "md": "8px",
+          "lg": "12px",
+          "xl": "16px",
+          "full": "9999px"
+        }
+      }
+    },
+    {
+      "name": "Modern Startup",
+      "description": "Vibrant and energetic brand kit perfect for startups and tech companies",
+      "colors": {
+        "primary": "#10b981",
+        "secondary": "#f59e0b",
+        "accent": "#3b82f6",
+        "neutral": "#374151",
+        "background": "#ffffff",
+        "surface": "#f9fafb",
+        "error": "#ef4444",
+        "warning": "#f59e0b",
+        "success": "#10b981"
+      },
+      "fonts": {
+        "heading": {
+          "family": "Poppins",
+          "weights": ["400", "500", "600", "700"],
+          "fallback": "system-ui, sans-serif"
+        },
+        "body": {
+          "family": "Source Sans Pro",
+          "weights": ["400", "600"],
+          "fallback": "system-ui, sans-serif"
+        }
+      },
+      "spacing": {
+        "xs": "4px",
+        "sm": "8px",
+        "md": "16px",
+        "lg": "24px",
+        "xl": "32px",
+        "2xl": "48px"
+      },
+      "gradients": {
+        "primary": "linear-gradient(135deg, #10b981 0%, #3b82f6 100%)",
+        "secondary": "linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)",
+        "accent": "linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)"
+      }
+    },
+    {
+      "name": "Creative Studio",
+      "description": "Artistic and expressive brand kit for creative professionals and agencies",
+      "colors": {
+        "primary": "#8b5cf6",
+        "secondary": "#ec4899",
+        "accent": "#06b6d4",
+        "neutral": "#64748b",
+        "background": "#fafafa",
+        "surface": "#ffffff",
+        "error": "#ef4444",
+        "warning": "#f59e0b",
+        "success": "#10b981"
+      },
+      "fonts": {
+        "heading": {
+          "family": "Playfair Display",
+          "weights": ["400", "700"],
+          "fallback": "Georgia, serif"
+        },
+        "body": {
+          "family": "Open Sans",
+          "weights": ["400", "600"],
+          "fallback": "system-ui, sans-serif"
+        }
+      },
+      "spacing": {
+        "xs": "6px",
+        "sm": "12px",
+        "md": "20px",
+        "lg": "28px",
+        "xl": "36px",
+        "2xl": "52px"
+      },
+      "effects": {
+        "blur": "blur(8px)",
+        "brightness": "brightness(1.1)",
+        "contrast": "contrast(1.2)"
+      }
+    },
+    {
+      "name": "Financial Professional",
+      "description": "Conservative and trustworthy brand kit for financial services and reports",
+      "colors": {
+        "primary": "#1e40af",
+        "secondary": "#059669",
+        "accent": "#dc2626",
+        "neutral": "#64748b",
+        "background": "#ffffff",
+        "surface": "#f8fafc",
+        "error": "#dc2626",
+        "warning": "#d97706",
+        "success": "#059669"
+      },
+      "fonts": {
+        "heading": {
+          "family": "Inter",
+          "weights": ["500", "600", "700"],
+          "fallback": "system-ui, sans-serif"
+        },
+        "body": {
+          "family": "Inter",
+          "weights": ["400", "500"],
+          "fallback": "system-ui, sans-serif"
+        },
+        "numbers": {
+          "family": "JetBrains Mono",
+          "weights": ["400", "600"],
+          "fallback": "Consolas, monospace"
+        }
+      },
+      "charts": {
+        "colors": {
+          "revenue": "#1e40af",
+          "profit": "#059669",
+          "expenses": "#dc2626",
+          "forecast": "#f59e0b"
+        }
+      }
+    },
+    {
+      "name": "Educational Clean",
+      "description": "Clear and accessible brand kit optimized for educational content",
+      "colors": {
+        "primary": "#3b82f6",
+        "secondary": "#f59e0b",
+        "accent": "#10b981",
+        "neutral": "#6b7280",
+        "background": "#ffffff",
+        "surface": "#f9fafb",
+        "info": "#3b82f6",
+        "warning": "#f59e0b",
+        "success": "#10b981",
+        "highlight": "#fef3c7"
+      },
+      "fonts": {
+        "heading": {
+          "family": "Inter",
+          "weights": ["500", "600", "700"],
+          "fallback": "system-ui, sans-serif"
+        },
+        "body": {
+          "family": "Inter",
+          "weights": ["400", "500"],
+          "fallback": "system-ui, sans-serif"
+        }
+      },
+      "accessibility": {
+        "contrast_ratio": "4.5:1",
+        "font_size_min": "16px",
+        "line_height": "1.6"
+      }
+    }
+  ]
+}

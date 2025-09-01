@@ -1,0 +1,535 @@
+{
+  "templates": [
+    {
+      "name": "Corporate Executive Summary",
+      "description": "Professional template for executive presentations with clean design and corporate styling",
+      "category": "business",
+      "thumbnail": "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=300&fit=crop",
+      "slides": [
+        {
+          "type": "title_slide",
+          "name": "Title Slide",
+          "layout": "centered",
+          "elements": [
+            {
+              "type": "title",
+              "position": { "x": 50, "y": 30 },
+              "size": { "width": 80, "height": 15 },
+              "style": {
+                "fontSize": "48px",
+                "fontWeight": "bold",
+                "textAlign": "center",
+                "color": "#1f2937"
+              }
+            },
+            {
+              "type": "subtitle",
+              "position": { "x": 50, "y": 50 },
+              "size": { "width": 60, "height": 10 },
+              "style": {
+                "fontSize": "24px",
+                "textAlign": "center",
+                "color": "#6b7280"
+              }
+            },
+            {
+              "type": "logo",
+              "position": { "x": 85, "y": 85 },
+              "size": { "width": 10, "height": 10 }
+            }
+          ]
+        },
+        {
+          "type": "content_slide",
+          "name": "Content Slide",
+          "layout": "title_content",
+          "elements": [
+            {
+              "type": "title",
+              "position": { "x": 10, "y": 10 },
+              "size": { "width": 80, "height": 12 },
+              "style": {
+                "fontSize": "36px",
+                "fontWeight": "600",
+                "color": "#1f2937"
+              }
+            },
+            {
+              "type": "content",
+              "position": { "x": 10, "y": 25 },
+              "size": { "width": 80, "height": 60 },
+              "style": {
+                "fontSize": "18px",
+                "lineHeight": "1.6",
+                "color": "#374151"
+              }
+            },
+            {
+              "type": "footer",
+              "position": { "x": 10, "y": 90 },
+              "size": { "width": 80, "height": 5 },
+              "style": {
+                "fontSize": "12px",
+                "color": "#9ca3af"
+              }
+            }
+          ]
+        },
+        {
+          "type": "two_column",
+          "name": "Two Column",
+          "layout": "split",
+          "elements": [
+            {
+              "type": "title",
+              "position": { "x": 10, "y": 10 },
+              "size": { "width": 80, "height": 12 },
+              "style": {
+                "fontSize": "36px",
+                "fontWeight": "600",
+                "color": "#1f2937"
+              }
+            },
+            {
+              "type": "left_content",
+              "position": { "x": 10, "y": 25 },
+              "size": { "width": 35, "height": 60 },
+              "style": {
+                "fontSize": "16px",
+                "lineHeight": "1.6",
+                "color": "#374151"
+              }
+            },
+            {
+              "type": "right_content",
+              "position": { "x": 55, "y": 25 },
+              "size": { "width": 35, "height": 60 },
+              "style": {
+                "fontSize": "16px",
+                "lineHeight": "1.6",
+                "color": "#374151"
+              }
+            }
+          ]
+        }
+      ],
+      "colors": {
+        "primary": "#1f2937",
+        "secondary": "#3b82f6",
+        "accent": "#10b981",
+        "neutral": "#6b7280",
+        "background": "#f9fafb"
+      },
+      "fonts": {
+        "heading": "Inter",
+        "body": "Inter"
+      }
+    },
+    {
+      "name": "Modern Startup Pitch",
+      "description": "Vibrant and modern template perfect for startup pitch decks and product launches",
+      "category": "startup",
+      "thumbnail": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=300&fit=crop",
+      "slides": [
+        {
+          "type": "hero_slide",
+          "name": "Hero Slide",
+          "layout": "hero",
+          "elements": [
+            {
+              "type": "title",
+              "position": { "x": 50, "y": 35 },
+              "size": { "width": 90, "height": 20 },
+              "style": {
+                "fontSize": "56px",
+                "fontWeight": "bold",
+                "textAlign": "center",
+                "color": "#10b981",
+                "background": "linear-gradient(135deg, #10b981, #3b82f6)"
+              }
+            },
+            {
+              "type": "subtitle",
+              "position": { "x": 50, "y": 60 },
+              "size": { "width": 70, "height": 15 },
+              "style": {
+                "fontSize": "28px",
+                "textAlign": "center",
+                "color": "#374151"
+              }
+            },
+            {
+              "type": "cta_button",
+              "position": { "x": 50, "y": 80 },
+              "size": { "width": 30, "height": 8 },
+              "style": {
+                "backgroundColor": "#f59e0b",
+                "color": "#ffffff",
+                "borderRadius": "8px",
+                "fontSize": "18px",
+                "fontWeight": "600"
+              }
+            }
+          ]
+        },
+        {
+          "type": "problem_slide",
+          "name": "Problem Statement",
+          "layout": "icon_content",
+          "elements": [
+            {
+              "type": "icon",
+              "position": { "x": 20, "y": 20 },
+              "size": { "width": 15, "height": 15 },
+              "style": {
+                "color": "#ef4444",
+                "fontSize": "48px"
+              }
+            },
+            {
+              "type": "title",
+              "position": { "x": 40, "y": 20 },
+              "size": { "width": 50, "height": 15 },
+              "style": {
+                "fontSize": "42px",
+                "fontWeight": "bold",
+                "color": "#1f2937"
+              }
+            },
+            {
+              "type": "content",
+              "position": { "x": 20, "y": 40 },
+              "size": { "width": 70, "height": 45 },
+              "style": {
+                "fontSize": "20px",
+                "lineHeight": "1.8",
+                "color": "#374151"
+              }
+            }
+          ]
+        },
+        {
+          "type": "solution_slide",
+          "name": "Solution",
+          "layout": "feature_highlight",
+          "elements": [
+            {
+              "type": "title",
+              "position": { "x": 20, "y": 15 },
+              "size": { "width": 60, "height": 15 },
+              "style": {
+                "fontSize": "42px",
+                "fontWeight": "bold",
+                "color": "#10b981"
+              }
+            },
+            {
+              "type": "feature_grid",
+              "position": { "x": 20, "y": 35 },
+              "size": { "width": 60, "height": 50 },
+              "style": {
+                "display": "grid",
+                "gridTemplateColumns": "repeat(2, 1fr)",
+                "gap": "20px"
+              }
+            }
+          ]
+        }
+      ],
+      "colors": {
+        "primary": "#10b981",
+        "secondary": "#f59e0b",
+        "accent": "#3b82f6",
+        "neutral": "#374151",
+        "background": "#ffffff"
+      },
+      "fonts": {
+        "heading": "Poppins",
+        "body": "Source Sans Pro"
+      }
+    },
+    {
+      "name": "Creative Portfolio",
+      "description": "Artistic and expressive template for showcasing creative work and portfolios",
+      "category": "creative",
+      "thumbnail": "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=300&fit=crop",
+      "slides": [
+        {
+          "type": "portfolio_title",
+          "name": "Portfolio Title",
+          "layout": "artistic",
+          "elements": [
+            {
+              "type": "title",
+              "position": { "x": 30, "y": 40 },
+              "size": { "width": 60, "height": 25 },
+              "style": {
+                "fontSize": "64px",
+                "fontWeight": "400",
+                "color": "#8b5cf6",
+                "fontFamily": "Playfair Display",
+                "textAlign": "left"
+              }
+            },
+            {
+              "type": "subtitle",
+              "position": { "x": 30, "y": 65 },
+              "size": { "width": 50, "height": 12 },
+              "style": {
+                "fontSize": "22px",
+                "color": "#64748b",
+                "fontStyle": "italic"
+              }
+            },
+            {
+              "type": "decorative_element",
+              "position": { "x": 75, "y": 25 },
+              "size": { "width": 20, "height": 50 },
+              "style": {
+                "background": "linear-gradient(45deg, #8b5cf6, #ec4899)",
+                "opacity": 0.7
+              }
+            }
+          ]
+        },
+        {
+          "type": "gallery_slide",
+          "name": "Gallery",
+          "layout": "masonry",
+          "elements": [
+            {
+              "type": "title",
+              "position": { "x": 10, "y": 5 },
+              "size": { "width": 80, "height": 10 },
+              "style": {
+                "fontSize": "32px",
+                "fontWeight": "600",
+                "color": "#1f2937",
+                "textAlign": "center"
+              }
+            },
+            {
+              "type": "image_gallery",
+              "position": { "x": 10, "y": 20 },
+              "size": { "width": 80, "height": 70 },
+              "style": {
+                "display": "grid",
+                "gridTemplateColumns": "repeat(3, 1fr)",
+                "gap": "15px",
+                "alignItems": "start"
+              }
+            }
+          ]
+        }
+      ],
+      "colors": {
+        "primary": "#8b5cf6",
+        "secondary": "#ec4899",
+        "accent": "#06b6d4",
+        "neutral": "#64748b",
+        "background": "#fafafa"
+      },
+      "fonts": {
+        "heading": "Playfair Display",
+        "body": "Open Sans"
+      }
+    },
+    {
+      "name": "Financial Report",
+      "description": "Professional template optimized for financial presentations with chart-focused layouts",
+      "category": "finance",
+      "thumbnail": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=300&fit=crop",
+      "slides": [
+        {
+          "type": "financial_title",
+          "name": "Financial Title",
+          "layout": "corporate",
+          "elements": [
+            {
+              "type": "title",
+              "position": { "x": 15, "y": 30 },
+              "size": { "width": 70, "height": 18 },
+              "style": {
+                "fontSize": "44px",
+                "fontWeight": "700",
+                "color": "#1e40af",
+                "lineHeight": "1.2"
+              }
+            },
+            {
+              "type": "quarter_badge",
+              "position": { "x": 15, "y": 50 },
+              "size": { "width": 25, "height": 8 },
+              "style": {
+                "backgroundColor": "#dbeafe",
+                "color": "#1e40af",
+                "borderRadius": "20px",
+                "fontSize": "16px",
+                "fontWeight": "600"
+              }
+            },
+            {
+              "type": "summary_stats",
+              "position": { "x": 15, "y": 65 },
+              "size": { "width": 70, "height": 20 },
+              "style": {
+                "display": "flex",
+                "justifyContent": "space-between",
+                "fontSize": "14px",
+                "color": "#64748b"
+              }
+            }
+          ]
+        },
+        {
+          "type": "chart_slide",
+          "name": "Chart Focus",
+          "layout": "chart_focused",
+          "elements": [
+            {
+              "type": "title",
+              "position": { "x": 10, "y": 8 },
+              "size": { "width": 80, "height": 10 },
+              "style": {
+                "fontSize": "32px",
+                "fontWeight": "600",
+                "color": "#1f2937"
+              }
+            },
+            {
+              "type": "chart",
+              "position": { "x": 15, "y": 22 },
+              "size": { "width": 70, "height": 55 },
+              "style": {
+                "borderRadius": "8px",
+                "boxShadow": "0 4px 6px rgba(0, 0, 0, 0.1)"
+              }
+            },
+            {
+              "type": "insights",
+              "position": { "x": 15, "y": 82 },
+              "size": { "width": 70, "height": 12 },
+              "style": {
+                "fontSize": "16px",
+                "color": "#374151",
+                "backgroundColor": "#f9fafb",
+                "padding": "12px",
+                "borderRadius": "6px"
+              }
+            }
+          ]
+        }
+      ],
+      "colors": {
+        "primary": "#1e40af",
+        "secondary": "#059669",
+        "accent": "#dc2626",
+        "neutral": "#64748b",
+        "background": "#ffffff"
+      },
+      "fonts": {
+        "heading": "Inter",
+        "body": "Inter"
+      }
+    },
+    {
+      "name": "Educational Presentation",
+      "description": "Clean and accessible template designed for educational content and training materials",
+      "category": "education",
+      "thumbnail": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=400&h=300&fit=crop",
+      "slides": [
+        {
+          "type": "lesson_title",
+          "name": "Lesson Title",
+          "layout": "educational",
+          "elements": [
+            {
+              "type": "lesson_number",
+              "position": { "x": 10, "y": 15 },
+              "size": { "width": 15, "height": 15 },
+              "style": {
+                "backgroundColor": "#3b82f6",
+                "color": "#ffffff",
+                "borderRadius": "50%",
+                "fontSize": "24px",
+                "fontWeight": "bold",
+                "textAlign": "center"
+              }
+            },
+            {
+              "type": "title",
+              "position": { "x": 30, "y": 15 },
+              "size": { "width": 60, "height": 15 },
+              "style": {
+                "fontSize": "40px",
+                "fontWeight": "600",
+                "color": "#1f2937",
+                "lineHeight": "1.3"
+              }
+            },
+            {
+              "type": "learning_objectives",
+              "position": { "x": 10, "y": 40 },
+              "size": { "width": 80, "height": 45 },
+              "style": {
+                "backgroundColor": "#eff6ff",
+                "padding": "24px",
+                "borderRadius": "12px",
+                "borderLeft": "4px solid #3b82f6"
+              }
+            }
+          ]
+        },
+        {
+          "type": "content_slide",
+          "name": "Content with Examples",
+          "layout": "educational_content",
+          "elements": [
+            {
+              "type": "title",
+              "position": { "x": 10, "y": 10 },
+              "size": { "width": 80, "height": 12 },
+              "style": {
+                "fontSize": "36px",
+                "fontWeight": "600",
+                "color": "#1f2937"
+              }
+            },
+            {
+              "type": "main_content",
+              "position": { "x": 10, "y": 25 },
+              "size": { "width": 50, "height": 60 },
+              "style": {
+                "fontSize": "18px",
+                "lineHeight": "1.7",
+                "color": "#374151"
+              }
+            },
+            {
+              "type": "example_box",
+              "position": { "x": 65, "y": 25 },
+              "size": { "width": 30, "height": 60 },
+              "style": {
+                "backgroundColor": "#fef3c7",
+                "padding": "20px",
+                "borderRadius": "8px",
+                "borderLeft": "4px solid #f59e0b"
+              }
+            }
+          ]
+        }
+      ],
+      "colors": {
+        "primary": "#3b82f6",
+        "secondary": "#f59e0b",
+        "accent": "#10b981",
+        "neutral": "#6b7280",
+        "background": "#ffffff"
+      },
+      "fonts": {
+        "heading": "Inter",
+        "body": "Inter"
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+export { SlideEditor } from './slide-editor'
+export { EditorToolbar } from './editor-toolbar'
+export { SlideThumbnails } from './slide-thumbnails'
+export { PropertiesPanel } from './properties-panel'
+export { FabricCanvas } from './fabric-canvas'
+export { RichTextEditor } from './rich-text-editor'

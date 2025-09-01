@@ -1,0 +1,56 @@
+# Dependencies
+node_modules
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+.turbo/
+
+# Generated files
+*.generated.*
+**/generated/**
+
+# Lock files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Logs
+*.log
+logs/
+
+# Environment files
+.env*
+!.env.example
+
+# Database
+*.db
+*.sqlite
+
+# Coverage
+coverage/
+*.lcov
+
+# IDE
+.vscode/settings.json
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+.coverage
+
+# Temporary files
+*.tmp
+*.temp
+.cache/

@@ -1,0 +1,110 @@
+{
+  "folders": [
+    {
+      "name": "VKarma Root",
+      "path": "."
+    },
+    {
+      "name": "API",
+      "path": "./apps/api"
+    },
+    {
+      "name": "Web",
+      "path": "./apps/web"
+    },
+    {
+      "name": "Admin",
+      "path": "./apps/admin"
+    },
+    {
+      "name": "Slide AST",
+      "path": "./packages/slide-ast"
+    },
+    {
+      "name": "Template DSL",
+      "path": "./packages/template-dsl"
+    },
+    {
+      "name": "UI Components",
+      "path": "./packages/ui"
+    },
+    {
+      "name": "Shared",
+      "path": "./packages/shared"
+    }
+  ],
+  "settings": {
+    "typescript.preferences.includePackageJsonAutoImports": "on",
+    "typescript.suggest.autoImports": true,
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": true,
+      "source.organizeImports": true
+    },
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/dist": true,
+      "**/.next": true,
+      "**/.turbo": true,
+      "**/coverage": true
+    },
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/dist": true,
+      "**/.next": true,
+      "**/.turbo": true,
+      "**/coverage": true,
+      "**/pnpm-lock.yaml": true
+    },
+    "eslint.workingDirectories": [
+      "apps/web",
+      "apps/admin",
+      "packages/slide-ast",
+      "packages/template-dsl",
+      "packages/ui",
+      "packages/shared"
+    ],
+    "python.defaultInterpreterPath": "./apps/api/.venv/bin/python",
+    "python.linting.enabled": true,
+    "python.linting.flake8Enabled": true,
+    "python.linting.mypyEnabled": true,
+    "python.formatting.provider": "black",
+    "python.formatting.blackArgs": ["--line-length", "100"],
+    "python.sortImports.args": ["--profile", "black"],
+    "[python]": {
+      "editor.formatOnSave": true,
+      "editor.codeActionsOnSave": {
+        "source.organizeImports": true
+      }
+    },
+    "[typescript]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[typescriptreact]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[javascript]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[json]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[markdown]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode"
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "esbenp.prettier-vscode",
+      "dbaeumer.vscode-eslint",
+      "ms-python.python",
+      "ms-python.black-formatter",
+      "ms-python.isort",
+      "ms-python.flake8",
+      "bradlc.vscode-tailwindcss",
+      "ms-vscode.vscode-typescript-next",
+      "ms-vscode-remote.remote-containers",
+      "ms-vscode.vscode-json"
+    ]
+  }
+}

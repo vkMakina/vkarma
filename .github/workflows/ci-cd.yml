@@ -1,0 +1,438 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME_API: ${{ github.repository }}/api
+  IMAGE_NAME_WEB: ${{ github.repository }}/web
+
+jobs:
+  # Job 1: Run Tests
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+    
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_PASSWORD: test
+          POSTGRES_USER: test
+          POSTGRES_DB: test_vkarma
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+      
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 6379:6379
+
+    strategy:
+      matrix:
+        component: [backend, frontend, packages]
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'pnpm'
+
+    - name: Setup Python
+      if: matrix.component == 'backend'
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+        cache: 'pip'
+
+    - name: Install pnpm
+      uses: pnpm/action-setup@v2
+      with:
+        version: 8
+
+    - name: Install dependencies
+      run: pnpm install
+
+    # Backend Tests
+    - name: Install Python dependencies
+      if: matrix.component == 'backend'
+      run: |
+        cd apps/api
+        pip install -r requirements.txt
+
+    - name: Run backend tests
+      if: matrix.component == 'backend'
+      env:
+        DATABASE_URL: postgresql://test:test@localhost:5432/test_vkarma
+        REDIS_URL: redis://localhost:6379/0
+        SECRET_KEY: test-secret-key
+        JWT_SECRET: test-jwt-secret
+        ENVIRONMENT: testing
+      run: |
+        cd apps/api
+        pytest --cov=app --cov-report=xml --cov-report=term-missing
+
+    # Frontend Tests
+    - name: Run frontend tests
+      if: matrix.component == 'frontend'
+      run: |
+        cd apps/web
+        pnpm test:coverage
+
+    - name: Run frontend E2E tests
+      if: matrix.component == 'frontend'
+      run: |
+        cd apps/web
+        pnpm playwright install --with-deps
+        pnpm test:e2e
+
+    # Package Tests
+    - name: Run package tests
+      if: matrix.component == 'packages'
+      run: |
+        cd packages/slide-ast
+        pnpm test
+        cd ../template-dsl
+        pnpm test
+
+    # Upload coverage reports
+    - name: Upload backend coverage to Codecov
+      if: matrix.component == 'backend'
+      uses: codecov/codecov-action@v3
+      with:
+        file: ./apps/api/coverage.xml
+        flags: backend
+        name: backend-coverage
+
+    - name: Upload frontend coverage to Codecov
+      if: matrix.component == 'frontend'
+      uses: codecov/codecov-action@v3
+      with:
+        file: ./apps/web/coverage/lcov.info
+        flags: frontend
+        name: frontend-coverage
+
+  # Job 2: Security Scan
+  security:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Run Trivy vulnerability scanner
+      uses: aquasecurity/trivy-action@master
+      with:
+        scan-type: 'fs'
+        scan-ref: '.'
+        format: 'sarif'
+        output: 'trivy-results.sarif'
+
+    - name: Upload Trivy scan results
+      uses: github/codeql-action/upload-sarif@v2
+      if: always()
+      with:
+        sarif_file: 'trivy-results.sarif'
+
+    - name: Setup Node.js for dependency check
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+
+    - name: Install pnpm
+      uses: pnpm/action-setup@v2
+      with:
+        version: 8
+
+    - name: Install dependencies
+      run: pnpm install
+
+    - name: Run npm audit
+      run: pnpm audit --audit-level high
+
+    - name: Setup Python for security scan
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+
+    - name: Install Python security tools
+      run: |
+        pip install bandit safety
+
+    - name: Run Python security scan
+      run: |
+        cd apps/api
+        bandit -r app/ -f json -o bandit-results.json || true
+        safety check --json --output safety-results.json || true
+
+  # Job 3: Build Images
+  build:
+    name: Build Docker Images
+    runs-on: ubuntu-latest
+    needs: [test, security]
+    if: github.event_name == 'push'
+
+    outputs:
+      api-image: ${{ steps.meta-api.outputs.tags }}
+      web-image: ${{ steps.meta-web.outputs.tags }}
+      api-digest: ${{ steps.build-api.outputs.digest }}
+      web-digest: ${{ steps.build-web.outputs.digest }}
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Docker Buildx
+      uses: docker/setup-buildx-action@v3
+
+    - name: Log in to Container Registry
+      uses: docker/login-action@v3
+      with:
+        registry: ${{ env.REGISTRY }}
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+
+    # Build API Image
+    - name: Extract API metadata
+      id: meta-api
+      uses: docker/metadata-action@v5
+      with:
+        images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_API }}
+        tags: |
+          type=ref,event=branch
+          type=ref,event=pr
+          type=sha,prefix={{branch}}-
+          type=raw,value=latest,enable={{is_default_branch}}
+
+    - name: Build and push API image
+      id: build-api
+      uses: docker/build-push-action@v5
+      with:
+        context: ./apps/api
+        push: true
+        tags: ${{ steps.meta-api.outputs.tags }}
+        labels: ${{ steps.meta-api.outputs.labels }}
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
+
+    # Build Web Image
+    - name: Extract Web metadata
+      id: meta-web
+      uses: docker/metadata-action@v5
+      with:
+        images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_WEB }}
+        tags: |
+          type=ref,event=branch
+          type=ref,event=pr
+          type=sha,prefix={{branch}}-
+          type=raw,value=latest,enable={{is_default_branch}}
+
+    - name: Build and push Web image
+      id: build-web
+      uses: docker/build-push-action@v5
+      with:
+        context: ./apps/web
+        push: true
+        tags: ${{ steps.meta-web.outputs.tags }}
+        labels: ${{ steps.meta-web.outputs.labels }}
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
+
+  # Job 4: Deploy to Staging
+  deploy-staging:
+    name: Deploy to Staging
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.ref == 'refs/heads/develop' && github.event_name == 'push'
+    environment: staging
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup kubectl
+      uses: azure/setup-kubectl@v3
+      with:
+        version: 'v1.28.0'
+
+    - name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@v4
+      with:
+        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        aws-region: ${{ secrets.AWS_REGION }}
+
+    - name: Update kubeconfig
+      run: |
+        aws eks update-kubeconfig --region ${{ secrets.AWS_REGION }} --name vkarma-staging
+
+    - name: Deploy to staging
+      run: |
+        # Update deployment with new image tags
+        kubectl set image deployment/vkarma-api api=${{ needs.build.outputs.api-image }} -n vkarma-staging
+        kubectl set image deployment/vkarma-web web=${{ needs.build.outputs.web-image }} -n vkarma-staging
+        
+        # Wait for rollout
+        kubectl rollout status deployment/vkarma-api -n vkarma-staging --timeout=600s
+        kubectl rollout status deployment/vkarma-web -n vkarma-staging --timeout=600s
+
+    - name: Run smoke tests
+      run: |
+        # Wait for services to be ready
+        sleep 30
+        
+        # Get staging URL
+        STAGING_URL=$(kubectl get ingress vkarma-ingress -n vkarma-staging -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
+        
+        # Run basic health checks
+        curl -f $STAGING_URL/health || exit 1
+        curl -f $STAGING_URL/api/health || exit 1
+
+    - name: Notify deployment
+      uses: 8398a7/action-slack@v3
+      with:
+        status: ${{ job.status }}
+        channel: '#deployments'
+        webhook_url: ${{ secrets.SLACK_WEBHOOK }}
+        message: |
+          🚀 Staging deployment completed!
+          Branch: ${{ github.ref }}
+          Commit: ${{ github.sha }}
+          API Image: ${{ needs.build.outputs.api-image }}
+          Web Image: ${{ needs.build.outputs.web-image }}
+
+  # Job 5: Deploy to Production
+  deploy-production:
+    name: Deploy to Production
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    environment: production
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup kubectl
+      uses: azure/setup-kubectl@v3
+      with:
+        version: 'v1.28.0'
+
+    - name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@v4
+      with:
+        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        aws-region: ${{ secrets.AWS_REGION }}
+
+    - name: Update kubeconfig
+      run: |
+        aws eks update-kubeconfig --region ${{ secrets.AWS_REGION }} --name vkarma-production
+
+    - name: Blue-Green Deployment
+      run: |
+        # Deploy to green environment first
+        kubectl set image deployment/vkarma-api-green api=${{ needs.build.outputs.api-image }} -n vkarma-production
+        kubectl set image deployment/vkarma-web-green web=${{ needs.build.outputs.web-image }} -n vkarma-production
+        
+        # Wait for green deployment
+        kubectl rollout status deployment/vkarma-api-green -n vkarma-production --timeout=600s
+        kubectl rollout status deployment/vkarma-web-green -n vkarma-production --timeout=600s
+        
+        # Run health checks on green
+        sleep 60
+        GREEN_URL=$(kubectl get service vkarma-green -n vkarma-production -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
+        curl -f $GREEN_URL/health || exit 1
+        curl -f $GREEN_URL/api/health || exit 1
+        
+        # Switch traffic to green
+        kubectl patch service vkarma-service -n vkarma-production -p '{"spec":{"selector":{"version":"green"}}}'
+        
+        # Wait for traffic switch
+        sleep 30
+        
+        # Scale down blue deployment
+        kubectl scale deployment vkarma-api-blue --replicas=0 -n vkarma-production
+        kubectl scale deployment vkarma-web-blue --replicas=0 -n vkarma-production
+
+    - name: Run post-deployment tests
+      run: |
+        # Run comprehensive health checks
+        PROD_URL=$(kubectl get ingress vkarma-ingress -n vkarma-production -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
+        
+        # API health checks
+        curl -f $PROD_URL/health || exit 1
+        curl -f $PROD_URL/api/health || exit 1
+        
+        # Database connectivity
+        curl -f $PROD_URL/api/auth/status || exit 1
+
+    - name: Notify production deployment
+      uses: 8398a7/action-slack@v3
+      with:
+        status: ${{ job.status }}
+        channel: '#production'
+        webhook_url: ${{ secrets.SLACK_WEBHOOK }}
+        message: |
+          🎉 Production deployment successful!
+          Branch: ${{ github.ref }}
+          Commit: ${{ github.sha }}
+          API Image: ${{ needs.build.outputs.api-image }}
+          Web Image: ${{ needs.build.outputs.web-image }}
+          URL: https://app.vkarma.ai
+
+  # Job 6: Database Migrations
+  migrate:
+    name: Database Migrations
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    environment: production
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+
+    - name: Install dependencies
+      run: |
+        cd apps/api
+        pip install -r requirements.txt
+
+    - name: Run database migrations
+      env:
+        DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      run: |
+        cd apps/api
+        alembic upgrade head
+
+    - name: Verify migration
+      env:
+        DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      run: |
+        cd apps/api
+        alembic current

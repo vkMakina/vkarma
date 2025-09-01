@@ -1,0 +1,138 @@
+groups:
+  - name: vkarma-api
+    rules:
+      # High Error Rate Alert
+      - alert: HighErrorRate
+        expr: rate(http_requests_total{service="vkarma-api",status_code=~"5.."}[5m]) / rate(http_requests_total{service="vkarma-api"}[5m]) * 100 > 5
+        for: 2m
+        labels:
+          severity: critical
+          service: vkarma-api
+        annotations:
+          summary: "High error rate detected"
+          description: "Error rate is {{ $value }}% for the last 5 minutes"
+
+      # High Response Time Alert
+      - alert: HighResponseTime
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket{service="vkarma-api"}[5m])) > 2
+        for: 5m
+        labels:
+          severity: warning
+          service: vkarma-api
+        annotations:
+          summary: "High response time detected"
+          description: "95th percentile response time is {{ $value }}s"
+
+      # High CPU Usage
+      - alert: HighCPUUsage
+        expr: cpu_usage_percent{service="vkarma-api"} > 80
+        for: 5m
+        labels:
+          severity: warning
+          service: vkarma-api
+        annotations:
+          summary: "High CPU usage detected"
+          description: "CPU usage is {{ $value }}%"
+
+      # High Memory Usage
+      - alert: HighMemoryUsage
+        expr: memory_usage_bytes{service="vkarma-api"} / 1024 / 1024 / 1024 > 1
+        for: 5m
+        labels:
+          severity: warning
+          service: vkarma-api
+        annotations:
+          summary: "High memory usage detected"
+          description: "Memory usage is {{ $value }}GB"
+
+      # Database Connection Issues
+      - alert: DatabaseConnectionFailed
+        expr: up{job="postgres-exporter"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: database
+        annotations:
+          summary: "Database connection failed"
+          description: "PostgreSQL database is unreachable"
+
+      # Redis Connection Issues
+      - alert: RedisConnectionFailed
+        expr: up{job="redis-exporter"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: redis
+        annotations:
+          summary: "Redis connection failed"
+          description: "Redis server is unreachable"
+
+      # Low Request Rate (possible downtime)
+      - alert: LowRequestRate
+        expr: rate(http_requests_total{service="vkarma-api"}[5m]) < 0.1
+        for: 10m
+        labels:
+          severity: warning
+          service: vkarma-api
+        annotations:
+          summary: "Unusually low request rate"
+          description: "Request rate is {{ $value }} requests/second"
+
+      # AI Service Failures
+      - alert: AIServiceFailures
+        expr: rate(ai_requests_total{service="vkarma-api",success="false"}[5m]) / rate(ai_requests_total{service="vkarma-api"}[5m]) * 100 > 10
+        for: 2m
+        labels:
+          severity: warning
+          service: ai
+        annotations:
+          summary: "High AI service failure rate"
+          description: "AI service failure rate is {{ $value }}%"
+
+  - name: vkarma-infrastructure
+    rules:
+      # Disk Space Warning
+      - alert: DiskSpaceHigh
+        expr: (node_filesystem_size_bytes{mountpoint="/"} - node_filesystem_avail_bytes{mountpoint="/"}) / node_filesystem_size_bytes{mountpoint="/"} * 100 > 80
+        for: 5m
+        labels:
+          severity: warning
+          service: infrastructure
+        annotations:
+          summary: "Disk space running low"
+          description: "Disk usage is {{ $value }}%"
+
+      # Instance Down
+      - alert: InstanceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: infrastructure
+        annotations:
+          summary: "Instance is down"
+          description: "{{ $labels.instance }} of job {{ $labels.job }} has been down for more than 1 minute"
+
+  - name: vkarma-business
+    rules:
+      # User Registration Rate Drop
+      - alert: LowUserRegistrations
+        expr: rate(database_operations_total{table="users",operation="insert"}[1h]) < 0.01
+        for: 30m
+        labels:
+          severity: info
+          service: business
+        annotations:
+          summary: "Low user registration rate"
+          description: "User registration rate is {{ $value }} users/hour"
+
+      # Export Service Issues
+      - alert: ExportServiceFailures
+        expr: rate(export_operations_total{success="false"}[5m]) / rate(export_operations_total[5m]) * 100 > 15
+        for: 5m
+        labels:
+          severity: warning
+          service: exports
+        annotations:
+          summary: "High export failure rate"
+          description: "Export failure rate is {{ $value }}%"

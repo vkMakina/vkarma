@@ -1,0 +1,425 @@
+{
+  "demo_decks": [
+    {
+      "title": "AI in Healthcare: Transforming Patient Care",
+      "description": "Comprehensive overview of artificial intelligence applications in healthcare",
+      "category": "healthcare",
+      "template": "Corporate Executive Summary",
+      "slides": [
+        {
+          "type": "title",
+          "title": "AI in Healthcare",
+          "subtitle": "Transforming Patient Care Through Technology",
+          "content": {
+            "date": "2024",
+            "presenter": "Dr. Sarah Johnson",
+            "organization": "MedTech Innovations"
+          }
+        },
+        {
+          "type": "content",
+          "title": "Executive Summary",
+          "content": {
+            "bullet_points": [
+              "AI technologies are revolutionizing healthcare delivery",
+              "Market expected to reach $102B by 2028",
+              "Key applications: diagnostics, drug discovery, personalized medicine",
+              "Challenges: data privacy, regulatory approval, cost"
+            ]
+          }
+        },
+        {
+          "type": "content",
+          "title": "Current Applications",
+          "content": {
+            "text": "AI is already making significant impact across multiple healthcare domains:",
+            "bullet_points": [
+              "Diagnostic Imaging: 95% accuracy in detecting diabetic retinopathy",
+              "Drug Discovery: Reducing development time from 15 years to 5-7 years",
+              "Electronic Health Records: Automated clinical documentation",
+              "Predictive Analytics: Early detection of sepsis and deterioration"
+            ]
+          }
+        },
+        {
+          "type": "chart",
+          "title": "AI Healthcare Market Growth",
+          "content": {
+            "chart_type": "line",
+            "data": {
+              "labels": ["2020", "2021", "2022", "2023", "2024", "2025", "2026", "2027", "2028"],
+              "datasets": [{
+                "label": "Market Size ($B)",
+                "data": [15.1, 20.9, 28.3, 38.1, 51.2, 68.4, 82.7, 94.2, 102.7],
+                "borderColor": "#3b82f6",
+                "backgroundColor": "rgba(59, 130, 246, 0.1)"
+              }]
+            }
+          }
+        },
+        {
+          "type": "two_column",
+          "title": "Benefits vs Challenges",
+          "content": {
+            "left_content": {
+              "title": "Benefits",
+              "bullet_points": [
+                "Improved diagnostic accuracy",
+                "Reduced healthcare costs",
+                "Personalized treatment plans",
+                "24/7 patient monitoring",
+                "Faster drug development"
+              ]
+            },
+            "right_content": {
+              "title": "Challenges",
+              "bullet_points": [
+                "Data privacy concerns",
+                "Regulatory compliance",
+                "High implementation costs",
+                "Staff training requirements",
+                "Integration with legacy systems"
+              ]
+            }
+          }
+        },
+        {
+          "type": "content",
+          "title": "Future Outlook",
+          "content": {
+            "text": "The future of AI in healthcare is promising with emerging technologies:",
+            "bullet_points": [
+              "Quantum computing for molecular modeling",
+              "Brain-computer interfaces for neurological disorders",
+              "AI-powered robotic surgery with millimeter precision",
+              "Real-time genetic analysis for cancer treatment",
+              "Virtual health assistants for patient engagement"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Sustainable Energy Solutions 2024",
+      "description": "Investment opportunities in renewable energy and clean technology",
+      "category": "energy",
+      "template": "Financial Report",
+      "slides": [
+        {
+          "type": "title",
+          "title": "Sustainable Energy Solutions",
+          "subtitle": "Investment Opportunities in Clean Technology",
+          "content": {
+            "quarter": "Q4 2024",
+            "presenter": "Green Capital Partners"
+          }
+        },
+        {
+          "type": "content",
+          "title": "Market Overview",
+          "content": {
+            "text": "The global renewable energy market is experiencing unprecedented growth:",
+            "bullet_points": [
+              "Global renewable capacity increased 295 GW in 2023",
+              "Solar and wind account for 73% of new capacity",
+              "Investment reached $1.8 trillion in 2023",
+              "Cost of solar decreased 85% since 2010"
+            ]
+          }
+        },
+        {
+          "type": "chart",
+          "title": "Renewable Energy Investment by Technology",
+          "content": {
+            "chart_type": "doughnut",
+            "data": {
+              "labels": ["Solar", "Wind", "Hydro", "Biomass", "Geothermal", "Other"],
+              "datasets": [{
+                "data": [48, 26, 12, 8, 4, 2],
+                "backgroundColor": [
+                  "#f59e0b",
+                  "#3b82f6", 
+                  "#06b6d4",
+                  "#10b981",
+                  "#ef4444",
+                  "#8b5cf6"
+                ]
+              }]
+            }
+          }
+        },
+        {
+          "type": "content",
+          "title": "Key Investment Opportunities",
+          "content": {
+            "bullet_points": [
+              "Offshore Wind: 15-20% annual growth potential",
+              "Energy Storage: Battery costs declining 90% since 2010",
+              "Green Hydrogen: $300B market by 2030",
+              "Smart Grid Technology: Enabling renewable integration",
+              "Electric Vehicle Infrastructure: Supporting transport transition"
+            ]
+          }
+        },
+        {
+          "type": "chart",
+          "title": "Projected Returns by Sector",
+          "content": {
+            "chart_type": "bar",
+            "data": {
+              "labels": ["Solar", "Wind", "Storage", "Hydrogen", "EV Infrastructure"],
+              "datasets": [{
+                "label": "Expected IRR (%)",
+                "data": [12, 15, 18, 22, 16],
+                "backgroundColor": "#10b981"
+              }]
+            }
+          }
+        },
+        {
+          "type": "content",
+          "title": "Conclusion & Recommendations",
+          "content": {
+            "text": "The energy transition presents exceptional investment opportunities:",
+            "bullet_points": [
+              "Diversify across technologies and geographies",
+              "Focus on scalable solutions with strong fundamentals",
+              "Consider ESG impact alongside financial returns",
+              "Monitor policy developments and incentives",
+              "Partner with experienced operators and developers"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Digital Marketing Trends 2024",
+      "description": "Emerging strategies and technologies shaping digital marketing",
+      "category": "marketing",
+      "template": "Modern Startup Pitch",
+      "slides": [
+        {
+          "type": "hero",
+          "title": "Digital Marketing Trends 2024",
+          "subtitle": "Stay Ahead of the Curve",
+          "content": {
+            "cta": "Explore Trends"
+          }
+        },
+        {
+          "type": "content",
+          "title": "The New Digital Landscape",
+          "content": {
+            "text": "Digital marketing is evolving rapidly with new technologies and changing consumer behaviors:",
+            "bullet_points": [
+              "AI-powered personalization at scale",
+              "Voice search optimization becomes critical",
+              "Interactive content drives 2x more engagement",
+              "Privacy-first marketing strategies essential"
+            ]
+          }
+        },
+        {
+          "type": "content",
+          "title": "Top 5 Trends to Watch",
+          "content": {
+            "trends": [
+              {
+                "title": "AI-Driven Content Creation",
+                "description": "Automated copywriting and creative generation",
+                "impact": "High"
+              },
+              {
+                "title": "Conversational Marketing",
+                "description": "Chatbots and voice assistants for customer engagement",
+                "impact": "High"
+              },
+              {
+                "title": "Zero-Party Data",
+                "description": "Direct customer data collection strategies",
+                "impact": "Medium"
+              },
+              {
+                "title": "Social Commerce",
+                "description": "Shopping directly within social platforms",
+                "impact": "High"
+              },
+              {
+                "title": "Sustainable Marketing",
+                "description": "Eco-conscious brand messaging and practices",
+                "impact": "Medium"
+              }
+            ]
+          }
+        },
+        {
+          "type": "chart",
+          "title": "Marketing Budget Allocation 2024",
+          "content": {
+            "chart_type": "pie",
+            "data": {
+              "labels": ["Social Media", "Search Engine", "Content Marketing", "Email", "Influencer", "Traditional"],
+              "datasets": [{
+                "data": [32, 28, 18, 12, 7, 3],
+                "backgroundColor": [
+                  "#3b82f6",
+                  "#10b981",
+                  "#f59e0b",
+                  "#ef4444",
+                  "#8b5cf6",
+                  "#6b7280"
+                ]
+              }]
+            }
+          }
+        },
+        {
+          "type": "content",
+          "title": "Implementation Strategy",
+          "content": {
+            "phases": [
+              {
+                "phase": "Phase 1: Foundation",
+                "timeline": "Q1 2024",
+                "actions": ["Audit current tech stack", "Implement analytics", "Train team on AI tools"]
+              },
+              {
+                "phase": "Phase 2: Optimization", 
+                "timeline": "Q2 2024",
+                "actions": ["Launch personalization campaigns", "Test conversational interfaces", "Optimize for voice search"]
+              },
+              {
+                "phase": "Phase 3: Scale",
+                "timeline": "Q3-Q4 2024",
+                "actions": ["Expand successful campaigns", "Integrate new channels", "Measure and iterate"]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Remote Work Best Practices",
+      "description": "Effective strategies for managing distributed teams",
+      "category": "business",
+      "template": "Educational Presentation",
+      "slides": [
+        {
+          "type": "title",
+          "title": "Remote Work Best Practices",
+          "subtitle": "Building Effective Distributed Teams",
+          "content": {
+            "learning_objectives": [
+              "Understand key challenges of remote work",
+              "Learn communication strategies for distributed teams",
+              "Implement tools and processes for productivity",
+              "Create inclusive remote culture"
+            ]
+          }
+        },
+        {
+          "type": "content",
+          "title": "The Remote Work Revolution",
+          "content": {
+            "text": "Remote work has fundamentally changed how we operate:",
+            "statistics": [
+              "42% of US workforce now works remotely full-time",
+              "77% report higher productivity when working from home",
+              "54% of employees would consider leaving for remote opportunities",
+              "Companies save $11,000 per remote employee annually"
+            ]
+          }
+        },
+        {
+          "type": "content",
+          "title": "Communication Framework",
+          "content": {
+            "framework": {
+              "synchronous": {
+                "title": "Real-time Communication",
+                "tools": ["Video calls", "Instant messaging", "Screen sharing"],
+                "best_for": ["Decision making", "Brainstorming", "Complex discussions"]
+              },
+              "asynchronous": {
+                "title": "Async Communication",
+                "tools": ["Email", "Project management tools", "Recorded videos"],
+                "best_for": ["Status updates", "Documentation", "Deep work"]
+              }
+            }
+          }
+        },
+        {
+          "type": "content",
+          "title": "Essential Tools & Technologies",
+          "content": {
+            "categories": [
+              {
+                "category": "Communication",
+                "tools": ["Slack", "Microsoft Teams", "Zoom", "Discord"]
+              },
+              {
+                "category": "Project Management",
+                "tools": ["Asana", "Trello", "Monday.com", "Notion"]
+              },
+              {
+                "category": "File Sharing",
+                "tools": ["Google Drive", "Dropbox", "OneDrive", "Box"]
+              },
+              {
+                "category": "Time Tracking",
+                "tools": ["Toggl", "RescueTime", "Clockify", "Time Doctor"]
+              }
+            ]
+          }
+        },
+        {
+          "type": "content",
+          "title": "Building Remote Culture",
+          "content": {
+            "strategies": [
+              {
+                "strategy": "Regular Check-ins",
+                "description": "Schedule 1:1s and team meetings",
+                "frequency": "Weekly"
+              },
+              {
+                "strategy": "Virtual Coffee Chats",
+                "description": "Informal conversations to build relationships",
+                "frequency": "Bi-weekly"
+              },
+              {
+                "strategy": "Online Team Building",
+                "description": "Virtual games and activities",
+                "frequency": "Monthly"
+              },
+              {
+                "strategy": "Recognition Programs",
+                "description": "Celebrate achievements publicly",
+                "frequency": "Ongoing"
+              }
+            ]
+          }
+        },
+        {
+          "type": "content",
+          "title": "Key Takeaways",
+          "content": {
+            "summary": [
+              "Clear communication protocols are essential",
+              "Right tools can significantly improve productivity",
+              "Culture requires intentional effort in remote settings",
+              "Flexibility and trust are fundamental to success",
+              "Regular feedback loops help continuous improvement"
+            ],
+            "next_steps": [
+              "Assess your current remote work setup",
+              "Implement one new communication practice",
+              "Try a new productivity tool for one month",
+              "Schedule regular team culture activities"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
